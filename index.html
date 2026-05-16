@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PrecioPlus">
+<meta name="description" content="Detecta precios en fotos y aplica tu margen automáticamente con IA">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>PrecioPlus — Markup con IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-mark">P+</div>
+  <div class="logo-text">Precio<span>Plus</span></div>
+  <div class="badge">IA · VISIÓN</div>
+</header>
+
+<main class="main">
+
+  <div class="hero">
+    <h1>Detecta precios<br>y aplica tu <em>margen</em></h1>
+    <p>Toma una foto de cualquier producto con precio.<br>La IA detecta los valores y los recalcula automáticamente.</p>
+  </div>
+
+  <!-- API Key config -->
+  <div class="api-section" id="apiSection">
+    <div class="api-box">
+      <label class="api-label">🔑 API Key de Anthropic</label>
+      <div class="api-row">
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-api03-..." autocomplete="off" spellcheck="false">
+        <button class="btn-save" id="saveKeyBtn" onclick="saveApiKey()">Guardar</button>
+      </div>
+      <p class="api-hint">Tu clave se guarda solo en este dispositivo. <a href="https://console.anthropic.com" target="_blank">Obtener clave →</a></p>
+    </div>
+  </div>
+
+  <!-- Markup slider -->
+  <div class="markup-control">
+    <label>Margen</label>
+    <input type="range" id="markupSlider" min="1" max="200" value="30">
+    <div class="markup-value" id="markupDisplay">+30%</div>
+  </div>
+
+  <!-- Camera / Upload zone -->
+  <div class="upload-zone" id="dropZone">
+    <span class="upload-icon">📷</span>
+    <h3>Foto de producto</h3>
+    <p>Selecciona una imagen o toma una foto directamente</p>
+
+    <div class="upload-btns">
+      <!-- Abre cámara en móvil -->
+      <button class="btn-cam" onclick="document.getElementById('cameraInput').click()">
+        📸 Cámara
+      </button>
+      <!-- Abre galería -->
+      <button class="btn-upload" onclick="document.getElementById('galleryInput').click()">
+        🖼 Galería
+      </button>
+    </div>
+
+    <!-- input cámara — capture="environment" abre la cámara trasera -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment">
+    <!-- input galería sin capture -->
+    <input type="file" id="galleryInput" accept="image/*">
+  </div>
+
+  <div class="error-msg" id="errorMsg"></div>
+
+  <!-- Result -->
+  <div class="result-area" id="resultArea">
+    <div class="canvas-wrapper">
+      <canvas id="outputCanvas"></canvas>
+      <div class="processing-overlay" id="processingOverlay">
+        <div class="spinner"></div>
+        <p>ANALIZANDO IMAGEN...</p>
+      </div>
+    </div>
+
+    <div class="price-tags" id="priceTagsBox">
+      <h4>Precios detectados</h4>
+      <div class="price-list" id="priceList"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="downloadBtn" onclick="downloadResult()" disabled>
+        ⬇ Descargar imagen
+      </button>
+      <button class="btn btn-secondary" onclick="shareResult()" id="shareBtn" style="display:none">
+        ↗ Compartir
+      </button>
+      <button class="btn btn-secondary" onclick="resetApp()">
+        ↺ Nueva foto
+      </button>
+    </div>
+  </div>
+
+  <p class="tip">Los precios se detectan con IA y se remarcan visualmente sobre la imagen original.</p>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
